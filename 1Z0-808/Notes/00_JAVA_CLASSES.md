@@ -108,3 +108,8 @@ public class Dog {
     }
 }
 ```
+
+# Public no-arg Constructors
+
+Standard JSON binding libraries (such as **JSON-B** or **Jackson**) invoke the no-argument constructor via **reflection** before mapping JSON keys to object properties.
+Thus, a shared DTO class used to exchange JSON data between a Java EE backend and a JavaFX client must make use of a **public no-argument constructor** alongside the standard getters and setters.
