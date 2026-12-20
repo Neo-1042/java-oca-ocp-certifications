@@ -51,3 +51,24 @@ public class OpticalLensFocuser {
 ```
 
 Inside an optical pickup unit, the tiny glass objective lens is not glued in place; it floats on flexible suspension wires and is pushed up and down by **electromagnetic coils** (similar in principle to a tiny speaker).
+
+- **Why focus matters so much**: A Blu-Ray's data layer sits beneath a protective polycarbonate layer, and the microscopic pits are tiny. If the laser spot is even slightly out of focus, the reflected light spreads out and blurs neighboring data tracks together, making the data unreadable.
+
+- **Why wait after moving?** Pushing a microscopic lens with a magnet creates tiny mechanical oscillations. Pausing briefly (`waitMicroseconds`) lets the lens settle so the optical sensor measures a true focus reading rather than motion blur.
+
+## Using Labels with `while` Loops
+
+```java
+int i = 0, j = 0;
+
+OUTER_LOOP: while (true) {
+    i++;
+    j=0;
+    INNER_LOOP: while (true) {
+        j++;
+        System.out.println("i = " + i + ", j = " + j);
+        if (j==3) break OUTER_LOOP;
+        else if (j==4) continue;
+    }
+}
+```
