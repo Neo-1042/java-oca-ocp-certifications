@@ -72,3 +72,56 @@ OUTER_LOOP: while (true) {
     }
 }
 ```
+
+# `for` and `for each` Loops
+
+```java
+for(initialization; condition; update) {
+    // Code executed as long as condition is TRUE
+}
+```
+
+On a Blu-Ray player, a great fit is **sector-by-sector verification** (classic `for` loop with a known sector range) paired with **hardware self-tests** (`for-each` loop over a list of subsystems).
+
+```java
+import java.util.List;
+
+// CRC = cyclic redundancy check
+// A math checksum that catches bit flips from dust or scratches.
+public class BluRayDiagnostics {
+
+    public void verifyDiscSectors(int startSector, int sectorCount) {
+        // Classic 'for' loop:
+        // Great when you need the exact sector index to command the sled motor
+        for (int sector = startSector; sector < startSector + sectorCount ; sector++) {
+            seekSledToSector(sector);
+            boolean crcOk = readAndVerifySectorCrc(sector);
+
+            if(!crcOk) {
+                System.out.println("CRC mismatch at sector " + sector + " - quering retry");
+            }
+        }
+    }
+
+    public void runPowerOnSelftTest(List<String> subsystems) {
+        // Enhanced for-each loop
+        for (String subsystem : subsystems) {
+            boolean healthy = pingHardwareBus(subsystem);
+            System.out.println(subsystem + " -> " + (healthy ? "OK" : "FAULT"));
+        }
+    }
+
+    // Hardware control & bus stubs
+    private void seekSledToSector(int sector) {}
+    private boolean readAndVerifySectorCrc(int sector) { return true; }
+    private boolean pingHardwareBus(String subsystem) { return true; }
+}
+```
+
+## The Hardware Connection
+
+- **Sled & Sector Addressing**: Optical discs store data in one long spiral track broken into addressable sectors. Stepping through a range in a `for` loop models moving the pickup sled and checking a **CRC** (cyclic redundancy check).
+
+- **Track Pitch & Density**: Blu-Ray's 405 nm blue laser and 0.8 lens aperture resolve a much tighter track pitch (0.30 $\mu$ m) than DVD (0.74 $\mu$ m) or CD (1.6 $\mu$ m), so skipping or misreading even a few sectors is immediately noticeable.
+
+- **Power-On Self-Test(POST)**: Before spinning up a disc, embedded firmware often pings buses/modules (HDMI transmitter, audio DAC, memory controller, tray switch) in sequence - a textbook `for-each` workload.
