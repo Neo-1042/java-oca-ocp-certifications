@@ -63,4 +63,33 @@ String name3 = new String("john wayne");
 System.out.println(name1 == name2); // FALSE
 System.out.println(name1.equals(name2)); // TRUE
 System.out.println(name1.equalIgnoreCase(name3)); // TRUE
+
+// startsWith(), endWith()
+System.out.println(name.startsWith("J")); // TRUE
+System.out.println(name.startsWith('J')); // FALSE
+System.out.println(name.startsWith("John")); // TRUE
+
+// contains()
+System.out.println(name.contains("n")); // TRUE
+System.out.println(name.contains("Way")); // TRUE
+
+// replace() -> Accepts either String or char.
+System.out.println(name.replace('n', 'z')); // Johz Wayze
+
+// strip() = trim()
+// trim() supports UNICODE. That is the only difference
+str = "  abcdefghijklmnopqrstuvwxyz     ";
+System.out.println("|" + str + "|");
+System.out.println("|" + str.strip() + "|");
+System.out.println("|" + str.trim() + "|");
+// stripLeading(), stripTrailing()
+System.out.println("|" + str.stripLeading() + "|");
+System.out.println("|" + str.stripTrailing() + "|");
 ```
+
+"Whitespaces" also include:
+- `\t` (tab)
+- `\n` (new line)
+- `\r` (carriage return)
+
+All escape sequences count as one character (length).
