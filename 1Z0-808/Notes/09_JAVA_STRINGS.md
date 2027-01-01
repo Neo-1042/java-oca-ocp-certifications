@@ -93,3 +93,77 @@ System.out.println("|" + str.stripTrailing() + "|");
 - `\r` (carriage return)
 
 All escape sequences count as one character (length).
+
+## String: `indent(n)`, `stripIndent()`
+
+```java
+/*
+indent(n)
+    if n=0, it does nothing.
+    if n>0, adds the same number of blank spaces to each line.
+    if n<0, tries to remove n whitespace characters from the beginning of the line.
+    normalizes existing line breaks
+    adds line break at the end if missing.
+
+stripIndent()
+    removes all leading incidental whispace.
+    normalizes existing line breaks.
+    does NOT add a line break at the end if missing.
+*/
+```
+
+## String: `translateEscapes()`
+
+```java
+String name = "John\\t Wayne";
+System.out.println(name); // John\tWayne
+
+// translateEscapes()
+System.out.println(name.translateEscapes()); // John     Wayne
+```
+
+## String `isEmpty()`, `isBlank()`
+
+```java
+// isEmpty()
+System.out.println("".isEmpty()); // TRUE
+System.out.println("    ".isEmpty()); // FALSE
+// isBlank()
+System.out.println("".isBlank()); // TRUE
+System.out.println("    ".isBlank()); // TRUE
+```
+
+# String Formatting Symbols
+
+- `%s` ---> For any type, but usually `String`.
+- `%d` ---> Integral values (`int` and `long`).
+- `%f` ---> Decimal values (`float` and `double`).
+
+```java
+String name = "John";
+int mumberOfMarbles = 5;
+
+// format(), formatted()
+String printOut = String.format("%s has %d marbles.", name, numberOfMarbles);
+
+String printOut2 = "%s has %d marbles.".formatted(name, numberOfMarbles);
+```
+
+## Method Chaining: left > right
+
+```java
+String name = "    John Wayne  ";
+
+System.out.println(name.trim()
+                        .toLowerCase()
+                        .replace("a", "Nintendo")
+                        .toUpperCase());
+```
+
+# Strings are immutable!
+
+```java
+String name2 = "John Wayne";
+name = name2.toUpperCase(); // Creates a copy and assigns 'name' to the new String
+System.out.println(name2);
+```
